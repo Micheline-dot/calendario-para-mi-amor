@@ -4,7 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>24 días para ti ❤️</title>
+<meta name="theme-color" content="#641c2c">
+<title>Para Maiberth ❤️ | 24 días de amor</title>
+
 <style>
 :root {
   --vino:#641c2c;
@@ -18,43 +20,73 @@ body {
   margin:0;
   font-family:Georgia,serif;
   color:var(--texto);
-  background:
-    radial-gradient(circle at top,#fff5e6,transparent 55%),
-    linear-gradient(145deg,#f8e9dc,#f4dce0);
+  background:linear-gradient(145deg,#fff5e9,#f2dce0);
   min-height:100vh;
 }
 header {
   text-align:center;
-  padding:48px 18px 25px;
-  background:linear-gradient(135deg,#571727,#852c3e);
+  padding:48px 18px 35px;
+  background:linear-gradient(135deg,#4e1424,#852c3e);
   color:#fff5e8;
   border-bottom:3px solid var(--oro);
+  position:relative;
+  overflow:hidden;
 }
-header .decor {font-size:30px}
-h1 {font-size:clamp(30px,6vw,48px);margin:12px 0}
-header p {font-size:16px;line-height:1.7}
-.subtitle {color:#f1d5ad;font-style:italic}
-main {max-width:1000px;margin:auto;padding:25px 18px 55px}
+header h1 {
+  font-size:clamp(30px,6vw,49px);
+  margin:15px 0;
+}
+header p {line-height:1.8}
+.decor {font-size:29px}
+.subtitle {
+  color:#f1d5ad;
+  font-style:italic;
+  font-size:17px;
+}
+.names {
+  color:#f5dca9;
+  font-size:14px;
+  letter-spacing:1px;
+}
+main {
+  max-width:1000px;
+  margin:auto;
+  padding:28px 18px 50px;
+}
 .intro {
   text-align:center;
+  line-height:1.9;
+  max-width:680px;
+  margin:0 auto 25px;
+}
+.anniversary {
+  text-align:center;
+  background:#fff9f0;
+  border:1px solid var(--oro);
+  border-radius:15px;
+  padding:16px;
+  margin:20px auto;
+  max-width:520px;
   line-height:1.8;
-  margin:10px auto 25px;
-  max-width:650px;
 }
 .counter {
   text-align:center;
   color:var(--vino);
-  margin:20px 0;
-  font-size:15px;
+  margin:25px 0 12px;
 }
 .progress {
-  height:8px;background:#ead3cf;
-  border-radius:20px;overflow:hidden;
-  max-width:420px;margin:12px auto;
+  height:8px;
+  background:#ead3cf;
+  border-radius:20px;
+  overflow:hidden;
+  max-width:420px;
+  margin:12px auto 25px;
 }
 .progress div {
-  height:100%;background:var(--oro);
-  width:0%;transition:.4s;
+  height:100%;
+  background:var(--oro);
+  width:0%;
+  transition:.4s;
 }
 .grid {
   display:grid;
@@ -62,9 +94,9 @@ main {max-width:1000px;margin:auto;padding:25px 18px 55px}
   gap:13px;
 }
 .day {
-  border:1px solid #d9b66f;
+  border:1px solid var(--oro);
   border-radius:15px;
-  min-height:112px;
+  min-height:115px;
   background:linear-gradient(145deg,#fffaf1,#f7e7df);
   color:var(--vino);
   cursor:pointer;
@@ -77,8 +109,15 @@ main {max-width:1000px;margin:auto;padding:25px 18px 55px}
   transform:translateY(-4px);
   box-shadow:0 8px 18px #63243630;
 }
-.day .number {font-size:29px;display:block}
-.day .small {font-size:12px;display:block;margin-top:7px}
+.day .number {
+  font-size:27px;
+  display:block;
+}
+.day .small {
+  font-size:12px;
+  display:block;
+  margin-top:8px;
+}
 .day:disabled {
   cursor:not-allowed;
   background:#e8d9d4;
@@ -86,78 +125,152 @@ main {max-width:1000px;margin:auto;padding:25px 18px 55px}
   border-color:#d2c1bb;
   opacity:.8;
 }
-.day.opened {background:#f4e1c0}
+.day.available {
+  background:linear-gradient(145deg,#fff4dc,#f1dfbd);
+}
 footer {
   text-align:center;
-  padding:25px;
+  padding:28px 18px;
   color:var(--vino);
+  line-height:1.9;
   font-style:italic;
 }
 .modal {
-  position:fixed;inset:0;
-  background:#291017c9;
+  position:fixed;
+  inset:0;
+  background:#291017d9;
   display:none;
-  align-items:center;justify-content:center;
-  padding:16px;z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:10;
 }
 .modal.show {display:flex}
 .paper {
   background:var(--crema);
   border:2px solid var(--oro);
   border-radius:19px;
-  width:min(520px,100%);
-  max-height:90vh;overflow:auto;
-  padding:27px;
+  width:min(530px,100%);
+  max-height:90vh;
+  overflow:auto;
+  padding:28px 24px;
   text-align:center;
   box-shadow:0 15px 60px #0005;
 }
-.paper h2 {color:var(--vino)}
-.paper p {line-height:1.9;white-space:pre-line}
+.paper h2 {color:var(--vino);line-height:1.4}
+.paper p {
+  line-height:1.9;
+  white-space:pre-line;
+}
 .paper img,.paper video {
-  width:100%;max-height:300px;
-  object-fit:contain;border-radius:12px;
+  width:100%;
+  max-height:310px;
+  object-fit:contain;
+  border-radius:12px;
   margin-top:12px;
 }
-.paper audio {width:100%;margin-top:15px}
+.paper audio {
+  width:100%;
+  margin-top:15px;
+}
 .close {
-  background:var(--vino);color:white;
-  border:0;border-radius:25px;
-  padding:11px 25px;cursor:pointer;
-  margin-top:15px;font-size:15px;
+  background:var(--vino);
+  color:white;
+  border:0;
+  border-radius:25px;
+  padding:12px 25px;
+  cursor:pointer;
+  margin-top:18px;
+  font-size:15px;
 }
 .gold {color:#b18435}
+.snow {
+  position:fixed;
+  top:-15px;
+  color:white;
+  pointer-events:none;
+  z-index:5;
+  animation:fall linear infinite;
+}
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(360deg)}
+}
 @media(max-width:550px) {
   .grid {grid-template-columns:repeat(3,1fr);gap:9px}
   .day {min-height:100px}
-  .day .number {font-size:25px}
+  .day .number {font-size:24px}
   main {padding:20px 12px 40px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="decor">🎄 ✨ ❤️ ✨ 🎄</div>
-  <h1>24 días para ti</h1>
-  <p class="subtitle">Un diciembre, 24 sorpresas y un amor que no cabe en un regalo.</p>
-  <p>Para mi persona favorita ❤️</p>
+  <div class="names">UN REGALO DE MICHELINE PARA MAIBERTH</div>
+
+  <h1>24 días para ti, mi amorcito ❤️</h1>
+
+  <p class="subtitle">
+    Un diciembre, 24 sorpresas y un amor que no cabe en un regalo.
+  </p>
+
+  <p>
+    Para mi bonito, mi guapo, mi licen y mi persona favorita. 🥹
+  </p>
 </header>
 
 <main>
+
   <section class="intro">
-    Cada día he preparado un pequeño regalo para usted.
-    <br><strong>Abra una ventanita cada día y descubra cuánto lo amo. 🥹</strong>
+    Mi precioso Maiberth:
+
+    <br><br>
+
+    Preparé este pequeño calendario porque quiero regalarte
+    algo diferente: 24 días llenos de recuerdos, palabras,
+    canciones, sonrisas y mucho amor.
+
+    <br>
+
+    Cada ventanita guarda un pedacito de mi corazón.
+    Quiero que, al abrirlas, recuerdes lo muchísimo que te amo.
+
+    <br><br>
+
+    <strong>Este regalo es solamente para ti, mi amorcito. ❤️</strong>
   </section>
 
-  <div class="counter" id="counter">Preparando nuestras sorpresas...</div>
-  <div class="progress"><div id="bar"></div></div>
+  <section class="anniversary">
+    <div class="gold">✦ NUESTRA FECHA ESPECIAL ✦</div>
+    <strong>1 de enero de 2026</strong>
+    <br>
+    El comienzo de un capítulo muy bonito de nuestra historia.
+    <br>
+    <span>Gracias por ser parte de mi vida, mi corazoncito. ❤️</span>
+  </section>
+
+  <div class="counter" id="counter">
+    Preparando nuestras sorpresas...
+  </div>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
 
   <section class="grid" id="calendar"></section>
+
 </main>
 
 <footer>
-  Hecho con amor, solamente para usted. ❤️<br>
+  Con todo mi amor,
+  <br>
+  Micheline Cleare Villagomez Castro ❤️
+  <br>
   Navidad 2026
+  <br>
+  <span class="gold">«Te elegiría una y mil veces, mi precioso»</span>
 </footer>
 
 <div class="modal" id="modal">
@@ -165,49 +278,322 @@ footer {
     <div class="gold">✦ ✧ ✦</div>
     <h2 id="modalTitle"></h2>
     <div id="modalContent"></div>
-    <button class="close" onclick="closeModal()">Guardar en mi corazón ❤️</button>
+    <button class="close" onclick="closeModal()">
+      Guardar en mi corazón ❤️
+    </button>
   </div>
 </div>
 
 <script>
-// CAMBIA ESTOS MENSAJES POR LOS TUYOS 
+
+// ======================================
+// CALENDARIO DE MICHELINE PARA MAIBERTH
+// ======================================
+
 const surprises = [
-  {title:"Nuestra primera sorpresa",text:"Bienvenido a nuestro diciembre primer especial mi corazoncito. Quiero que cada día recuerde lo importante que es para mí. Lo amo❤️"},
-  {title:"Una fotografía especial",text:"Aquí pondremos una de nuestras fotografías favoritas.",src:"fotos/foto1.jpg",type:"image"},
-  {title:"Una razón para amarte",text:"Amo su manera de hacerme sonreír incluso en los días difíciles."},
-  {title:"Nuestra canción",text:"Una canción que siempre me hará pensar en usted.",src:"audios/cancion1.mp3",type:"audio"},
-  {title:"Un recuerdo inolvidable",text:"¿Recuerda aquel momento en el que no podíamos parar de reír? Es uno de mis recuerdos favoritos."},
-  {title:"Un cupón de amor",text:"🎟️ Vale por una cita romántica elegida por ti. ¡Sin excusas!"},
-  {title:"Un mensaje con mi voz",text:"Un audio especial para ti.",src:"audios/voz1.mp3",type:"audio"},
-  {title:"Una pregunta",text:"¿Cuál es el recuerdo de nuestra relación que más te hace sonreír? ❤️"},
-  {title:"Otra razón para amarte",text:"Gracias por acompañarme, escucharme y hacer que tantos momentos sean especiales."},
-  {title:"Un pedacito de nosotros",text:"Una foto para recordar cuánto hemos vivido.",src:"fotos/foto2.jpg",type:"image"},
-  {title:"Nuestro reto",text:"Hoy tienes un reto: dime tres cosas que quieras vivir conmigo el próximo año."},
-  {title:"Una sorpresa en video",text:"Un pequeño video preparado con mucho amor.",src:"videos/video1.mp4",type:"video"},
-  {title:"Mi carta para ti",text:"Quiero que sepas que cada momento a tu lado tiene un valor especial. Gracias por ser parte de mi vida."},
-  {title:"Cupón especial",text:"🎟️ Vale por una tarde de abrazos, películas y muchos besos."},
-  {title:"Nuestra melodía",text:"Esta canción tiene un pedacito de nuestra historia.",src:"audios/cancion2.mp3",type:"audio"},
-  {title:"Una pregunta para dos",text:"¿Qué lugar sueñas con conocer conmigo?"},
-  {title:"Una fotografía",text:"Otro recuerdo que quiero guardar para siempre.",src:"fotos/foto3.jpg",type:"image"},
-  {title:"Lo que admiro de ti",text:"Admiro tu forma de ser, tus sueños y esa manera tan tuya de hacer especial mi vida."},
-  {title:"Un reto romántico",text:"Mándame un mensaje diciéndome qué fue lo primero que te gustó de mí."},
-  {title:"Un mensaje de amor",text:"Si pudiera volver a elegir, me encantaría volver a encontrarte."},
-  {title:"Nuestro próximo plan",text:"🎟️ Vale por una cita sorpresa que prepararemos juntos."},
-  {title:"Un recuerdo en movimiento",text:"Un video de nuestros momentos especiales.",src:"videos/video2.mp4",type:"video"},
-  {title:"A un día de Navidad",text:"Gracias por compartir conmigo otro capítulo de nuestra historia. Quiero seguir creando recuerdos contigo."},
-  {title:"Feliz Navidad, mi amor ❤️",text:"Hoy quiero regalarte algo que no cabe en una caja: mi gratitud por tenerte en mi vida. Eres una persona muy especial para mí. Gracias por cada sonrisa, cada abrazo y cada momento compartido. Deseo que sigamos construyendo sueños, superando dificultades y celebrando muchos diciembres juntos. Te amo muchísimo. Feliz Navidad, mi amor. ❤️🎄"}
+
+{
+ title:"Para comenzar, mi amorcito ❤️",
+ text:`Mi querido Maiberth:
+
+Hoy comienza una aventura muy especial.
+Preparé este calendario pensando en ti,
+en tu sonrisa y en lo bonito que es tenerte en mi vida.
+
+Durante estos 24 días quiero recordarte algo:
+TE AMO MUCHÍSIMO, MI AMORCITO.
+
+Con cariño,
+Tu Micheline ❤️`
+},
+
+{
+ title:"Un recuerdo de nosotros 📸",
+ text:"Esta ventanita está reservada para una fotografía nuestra. Cada imagen guarda un pedacito de nuestra historia.",
+ src:"fotos/foto1.jpg",
+ type:"image"
+},
+
+{
+ title:"Una razón para amarte ❤️",
+ text:`Amo tu forma de ser.
+Amo tu sonrisa, tus detalles y esa manera tan tuya de hacerme sentir especial.
+
+Mi bonito, nunca olvides lo importante que eres para mí.`
+},
+
+{
+ title:"Una canción para mi guapo 🎵",
+ text:"Esta canción me recuerda a ti. Quiero que la escuches y pienses en nosotros.",
+ src:"audios/cancion1.mp3",
+ type:"audio"
+},
+
+{
+ title:"Nuestro primer recuerdo especial 💌",
+ text:`¿Sabes algo, precioso?
+
+Hay momentos que parecen pequeños,
+pero se quedan guardados para siempre en el corazón.
+
+Quiero seguir acumulando recuerdos contigo,
+de esos que nos hacen sonreír cuando los recordamos.`
+},
+
+{
+ title:"Un cupón para mi amor 🎟️",
+ text:`VALE POR:
+
+Una cita romántica elegida por ti.
+
+Incluye:
+❤️ Mucho cariño.
+🥰 Abrazos.
+😘 Besos.
+✨ Tiempo solamente para nosotros.
+
+¡Canjeable cuando quieras, mi licen!`
+},
+
+{
+ title:"Escucha mi voz, corazoncito 🎧",
+ text:"Te dejo un pequeño audio para que escuches mi voz y recuerdes cuánto te amo.",
+ src:"audios/voz1.mp3",
+ type:"audio"
+},
+
+{
+ title:"Una pregunta para ti 💭",
+ text:`Mi amorcito, quiero saber algo:
+
+¿Cuál es el recuerdo de nuestra relación que más te hace sonreír?
+
+Cuéntamelo, quiero conocer cuál de nuestros momentos guardas con más cariño. ❤️`
+},
+
+{
+ title:"Otra razón para amarte 🌹",
+ text:`Gracias por estar en mi vida.
+Gracias por compartir tus días conmigo.
+
+No necesito que todo sea perfecto.
+Solo quiero que sigamos aprendiendo,
+creciendo y construyendo algo bonito juntos.
+
+Te amo, mi precioso.`
+},
+
+{
+ title:"Una fotografía, mil sentimientos 📸",
+ text:"Aquí va otra fotografía de nuestros momentos favoritos. Quiero que nunca olvidemos lo bonito que hemos vivido.",
+ src:"fotos/foto2.jpg",
+ type:"image"
+},
+
+{
+ title:"Un reto para nosotros 🥰",
+ text:`RETO DEL DÍA:
+
+Dime tres cosas que sueñas hacer conmigo.
+
+Pueden ser viajes, aventuras, planes sencillos
+o cualquier locura que quieras compartir a mi lado.
+
+¡Quiero conocer todos tus sueños, guapo! ❤️`
+},
+
+{
+ title:"Una sorpresa en movimiento 🎬",
+ text:"Un pequeño video de nosotros. Porque hay momentos que merecen volver a vivirse.",
+ src:"videos/video1.mp4",
+ type:"video"
+},
+
+{
+ title:"Una carta para mi precioso 💌",
+ text:`Mi amor:
+
+A veces las palabras no alcanzan para explicar
+todo lo que una persona puede significar.
+
+Quiero que sepas que eres alguien muy especial para mí.
+Me encanta compartir momentos contigo,
+reír, conversar y construir recuerdos.
+
+No quiero que dudes de lo mucho que te amo.
+
+Con todo mi corazón,
+Micheline ❤️`
+},
+
+{
+ title:"Un cupón de abrazos 🎟️",
+ text:`VALE POR:
+
+Una tarde de películas,
+abrazos interminables
+y muchos besitos.
+
+Sin límite de cariño.
+
+Firmado:
+Tu corazoncito ❤️`
+},
+
+{
+ title:"Nuestra melodía 🎶",
+ text:"Escucha esta canción y recuerda que siempre hay melodías que nos hacen pensar en alguien especial.",
+ src:"audios/cancion2.mp3",
+ type:"audio"
+},
+
+{
+ title:"Una pregunta de futuro ✨",
+ text:`Mi guapo:
+
+Si pudiéramos viajar juntos a cualquier lugar del mundo,
+¿qué destino elegirías?
+
+Y lo más importante...
+¿qué aventura te gustaría vivir conmigo?`
+},
+
+{
+ title:"Otro pedacito de nuestra historia 📸",
+ text:"Una fotografía más para nuestra colección de recuerdos. Cada momento contigo tiene algo especial.",
+ src:"fotos/foto3.jpg",
+ type:"image"
+},
+
+{
+ title:"Lo que admiro de ti ❤️",
+ text:`Admiro tu manera de ser,
+tus sueños,
+tus esfuerzos
+y la persona que eres.
+
+Me encanta llamarte mi amorcito,
+mi bonito, mi guapo y mi licen.
+
+Espero que nunca olvides lo valioso que eres.`
+},
+
+{
+ title:"Un reto romántico 💕",
+ text:`Hoy quiero proponerte un reto:
+
+Dime qué fue lo primero que te gustó de mí
+y qué es lo que más te gusta ahora.
+
+Yo también tengo muchas respuestas,
+pero quiero escuchar las tuyas. 🥰`
+},
+
+{
+ title:"Si pudiera elegirte otra vez 🌹",
+ text:`Si pudiera volver al comienzo,
+me encantaría encontrarte nuevamente.
+
+Volvería a conocerte,
+volvería a descubrir tu sonrisa
+y volvería a elegir compartir momentos contigo.
+
+Te amo, Maiberth. ❤️`
+},
+
+{
+ title:"Un plan para dos 🎟️",
+ text:`VALE POR UNA CITA SORPRESA:
+
+Tú y yo.
+Un lugar bonito.
+Una conversación sin prisas.
+Muchos abrazos y besos.
+
+Porque los mejores planes son los que compartimos juntos.`
+},
+
+{
+ title:"Nuestros momentos especiales 🎬",
+ text:"Un video de nuestros recuerdos para volver a sonreír. Ojalá tengamos muchísimos momentos más que guardar.",
+ src:"videos/video2.mp4",
+ type:"video"
+},
+
+{
+ title:"Mañana es Navidad, mi amor 🎄",
+ text:`Mi precioso:
+
+Ya casi llega Navidad y quiero agradecerte
+por formar parte de mi historia.
+
+Deseo que sigamos compartiendo momentos,
+cumpliendo sueños y creando recuerdos.
+
+No olvides que tienes a alguien
+que te quiere muchísimo.
+
+Un beso enorme, mi corazoncito. ❤️`
+},
+
+{
+ title:"Feliz Navidad, mi amorcito ❤️🎄",
+ text:`MI QUERIDO MAIBERTH:
+
+Llegamos al último día de nuestro calendario,
+pero no al final de las sorpresas ni de nuestro cariño.
+
+Quiero que sepas lo muchísimo que te amo.
+Eres una persona muy especial para mí
+y me siento feliz de poder compartir contigo
+tantos momentos de nuestra historia.
+
+Gracias por tu compañía,
+por tus sonrisas,
+por cada abrazo
+y por todos esos pequeños detalles
+que hacen que te quiera cada día más.
+
+Mi deseo es que sigamos construyendo recuerdos,
+cumpliendo sueños y caminando juntos,
+con paciencia, respeto y mucho amor.
+
+Que esta Navidad te regale felicidad,
+tranquilidad y muchas razones para sonreír.
+
+Y recuerda siempre:
+
+TE AMO, MI AMORCITO.
+TE AMO, MI CORAZONCITO.
+TE AMO, MI BONITO.
+TE AMO, MI GUAPO.
+TE AMO, MI LICEN.
+TE AMO, MI PRECIOSO.
+
+Con todo mi corazón,
+
+MICHELINE ❤️
+
+¡FELIZ NAVIDAD, MI AMOR! 🎄❤️`
+}
+
 ];
 
-const timezone = "America/La_Paz";
+// ======================================
+// FECHA Y DESBLOQUEO EN BOLIVIA
+// ======================================
 
 function todayInBolivia() {
-  return new Intl.DateTimeFormat("en-CA",{
-    timeZone:timezone,
-    year:"numeric",month:"2-digit",day:"2-digit"
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone:"America/La_Paz",
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit"
   }).format(new Date());
 }
 
 function renderCalendar() {
+
   const today = todayInBolivia();
   const year = Number(today.slice(0,4));
   const month = Number(today.slice(5,7));
@@ -218,36 +604,62 @@ function renderCalendar() {
 
   let available = 0;
 
-  surprises.forEach((item,index)=>{
-    const day = index+1;
-    const unlocked = year > 2026 ||
-      (year === 2026 && month === 12 && date >= day);
-    const pastYear = year > 2026;
-    const button = document.createElement("button");
+  surprises.forEach((item,index) => {
 
+    const day = index + 1;
+
+    const unlocked =
+      year > 2026 ||
+      (year === 2026 && month === 12 && date >= day);
+
+    const button = document.createElement("button");
     button.className = "day";
     button.disabled = !unlocked;
+
     button.innerHTML = `
-      <span class="number">${unlocked ? "🎁" : "🔒"} ${day}</span>
-      <span class="small">${unlocked ? "Abrir sorpresa" : "Espera un poquito"}</span>
+      <span class="number">
+        ${unlocked ? "🎁" : "🔒"} ${day}
+      </span>
+      <span class="small">
+        ${unlocked ? "Abrir mi sorpresa ❤️" : "Espera, mi amor"}
+      </span>
     `;
 
     if(unlocked) {
       available++;
-      button.classList.add("opened");
-      button.addEventListener("click",()=>openModal(day));
+      button.classList.add("available");
+      button.addEventListener("click", () => openModal(day));
     }
+
     calendar.appendChild(button);
   });
 
   document.getElementById("counter").textContent =
-    `${available} de 24 sorpresas disponibles ❤️`;
+    `${available} de 24 sorpresas disponibles para ti, mi amor ❤️`;
+
   document.getElementById("bar").style.width =
-    `${available/24*100}%`;
+    `${available / 24 * 100}%`;
 }
 
+// ======================================
+// ABRIR LAS SORPRESAS
+// ======================================
+
 function openModal(day) {
+
+  const today = todayInBolivia();
+  const year = Number(today.slice(0,4));
+  const month = Number(today.slice(5,7));
+  const date = Number(today.slice(8,10));
+
+  const unlocked =
+    year > 2026 ||
+    (year === 2026 && month === 12 && date >= day);
+
+  if(!unlocked) return;
+
   const item = surprises[day-1];
+
   document.getElementById("modalTitle").textContent =
     `Día ${day}: ${item.title}`;
 
@@ -259,17 +671,31 @@ function openModal(day) {
   content.appendChild(paragraph);
 
   if(item.src) {
+
     let media;
-    if(item.type==="image") media=document.createElement("img");
-    if(item.type==="audio") media=document.createElement("audio");
-    if(item.type==="video") {
-      media=document.createElement("video");
-      media.controls=true;
-      media.playsInline=true;
+
+    if(item.type === "image") {
+      media = document.createElement("img");
+      media.alt = "Un recuerdo especial";
     }
-    media.src=item.src;
-    if(item.type==="audio") media.controls=true;
-    media.onerror=()=>{media.style.display="none";};
+
+    if(item.type === "audio") {
+      media = document.createElement("audio");
+      media.controls = true;
+    }
+
+    if(item.type === "video") {
+      media = document.createElement("video");
+      media.controls = true;
+      media.playsInline = true;
+    }
+
+    media.src = item.src;
+
+    media.onerror = () => {
+      media.style.display = "none";
+    };
+
     content.appendChild(media);
   }
 
@@ -280,11 +706,27 @@ function closeModal() {
   document.getElementById("modal").classList.remove("show");
 }
 
-document.getElementById("modal").addEventListener("click",e=>{
-  if(e.target.id==="modal") closeModal();
+document.getElementById("modal").addEventListener("click",e => {
+  if(e.target.id === "modal") closeModal();
 });
 
+// ======================================
+// NIEVE NAVIDEÑA
+// ======================================
+
+for(let i=0;i<22;i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random()*100 + "vw";
+  snow.style.fontSize = (10+Math.random()*12) + "px";
+  snow.style.animationDuration = (7+Math.random()*12) + "s";
+  snow.style.animationDelay = (-Math.random()*15) + "s";
+  document.body.appendChild(snow);
+}
+
 renderCalendar();
+
 </script>
 </body>
 </html>
