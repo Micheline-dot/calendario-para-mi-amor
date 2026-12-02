@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24 días para ti ❤️</title>
+<style>
+:root {
+  --vino:#641c2c;
+  --rojo:#8c293b;
+  --oro:#d9b66f;
+  --crema:#fff7ed;
+  --texto:#512d32;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Georgia,serif;
+  color:var(--texto);
+  background:
+    radial-gradient(circle at top,#fff5e6,transparent 55%),
+    linear-gradient(145deg,#f8e9dc,#f4dce0);
+  min-height:100vh;
+}
+header {
+  text-align:center;
+  padding:48px 18px 25px;
+  background:linear-gradient(135deg,#571727,#852c3e);
+  color:#fff5e8;
+  border-bottom:3px solid var(--oro);
+}
+header .decor {font-size:30px}
+h1 {font-size:clamp(30px,6vw,48px);margin:12px 0}
+header p {font-size:16px;line-height:1.7}
+.subtitle {color:#f1d5ad;font-style:italic}
+main {max-width:1000px;margin:auto;padding:25px 18px 55px}
+.intro {
+  text-align:center;
+  line-height:1.8;
+  margin:10px auto 25px;
+  max-width:650px;
+}
+.counter {
+  text-align:center;
+  color:var(--vino);
+  margin:20px 0;
+  font-size:15px;
+}
+.progress {
+  height:8px;background:#ead3cf;
+  border-radius:20px;overflow:hidden;
+  max-width:420px;margin:12px auto;
+}
+.progress div {
+  height:100%;background:var(--oro);
+  width:0%;transition:.4s;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+}
+.day {
+  border:1px solid #d9b66f;
+  border-radius:15px;
+  min-height:112px;
+  background:linear-gradient(145deg,#fffaf1,#f7e7df);
+  color:var(--vino);
+  cursor:pointer;
+  box-shadow:0 5px 13px #63243616;
+  font-family:Georgia,serif;
+  transition:.2s;
+  padding:12px 5px;
+}
+.day:not(:disabled):hover {
+  transform:translateY(-4px);
+  box-shadow:0 8px 18px #63243630;
+}
+.day .number {font-size:29px;display:block}
+.day .small {font-size:12px;display:block;margin-top:7px}
+.day:disabled {
+  cursor:not-allowed;
+  background:#e8d9d4;
+  color:#9d8987;
+  border-color:#d2c1bb;
+  opacity:.8;
+}
+.day.opened {background:#f4e1c0}
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--vino);
+  font-style:italic;
+}
+.modal {
+  position:fixed;inset:0;
+  background:#291017c9;
+  display:none;
+  align-items:center;justify-content:center;
+  padding:16px;z-index:10;
+}
+.modal.show {display:flex}
+.paper {
+  background:var(--crema);
+  border:2px solid var(--oro);
+  border-radius:19px;
+  width:min(520px,100%);
+  max-height:90vh;overflow:auto;
+  padding:27px;
+  text-align:center;
+  box-shadow:0 15px 60px #0005;
+}
+.paper h2 {color:var(--vino)}
+.paper p {line-height:1.9;white-space:pre-line}
+.paper img,.paper video {
+  width:100%;max-height:300px;
+  object-fit:contain;border-radius:12px;
+  margin-top:12px;
+}
+.paper audio {width:100%;margin-top:15px}
+.close {
+  background:var(--vino);color:white;
+  border:0;border-radius:25px;
+  padding:11px 25px;cursor:pointer;
+  margin-top:15px;font-size:15px;
+}
+.gold {color:#b18435}
+@media(max-width:550px) {
+  .grid {grid-template-columns:repeat(3,1fr);gap:9px}
+  .day {min-height:100px}
+  .day .number {font-size:25px}
+  main {padding:20px 12px 40px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="decor">🎄 ✨ ❤️ ✨ 🎄</div>
+  <h1>24 días para ti</h1>
+  <p class="subtitle">Un diciembre, 24 sorpresas y un amor que no cabe en un regalo.</p>
+  <p>Para mi persona favorita ❤️</p>
+</header>
+
+<main>
+  <section class="intro">
+    Cada día he preparado un pequeño regalo para usted.
+    <br><strong>Abra una ventanita cada día y descubra cuánto lo amo. 🥹</strong>
+  </section>
+
+  <div class="counter" id="counter">Preparando nuestras sorpresas...</div>
+  <div class="progress"><div id="bar"></div></div>
+
+  <section class="grid" id="calendar"></section>
+</main>
+
+<footer>
+  Hecho con amor, solamente para usted. ❤️<br>
+  Navidad 2026
+</footer>
+
+<div class="modal" id="modal">
+  <div class="paper">
+    <div class="gold">✦ ✧ ✦</div>
+    <h2 id="modalTitle"></h2>
+    <div id="modalContent"></div>
+    <button class="close" onclick="closeModal()">Guardar en mi corazón ❤️</button>
+  </div>
+</div>
+
+<script>
+// CAMBIA ESTOS MENSAJES POR LOS TUYOS 
+const surprises = [
+  {title:"Nuestra primera sorpresa",text:"Bienvenido a nuestro diciembre primer especial mi corazoncito. Quiero que cada día recuerde lo importante que es para mí. Lo amo❤️"},
+  {title:"Una fotografía especial",text:"Aquí pondremos una de nuestras fotografías favoritas.",src:"fotos/foto1.jpg",type:"image"},
+  {title:"Una razón para amarte",text:"Amo su manera de hacerme sonreír incluso en los días difíciles."},
+  {title:"Nuestra canción",text:"Una canción que siempre me hará pensar en usted.",src:"audios/cancion1.mp3",type:"audio"},
+  {title:"Un recuerdo inolvidable",text:"¿Recuerda aquel momento en el que no podíamos parar de reír? Es uno de mis recuerdos favoritos."},
+  {title:"Un cupón de amor",text:"🎟️ Vale por una cita romántica elegida por ti. ¡Sin excusas!"},
+  {title:"Un mensaje con mi voz",text:"Un audio especial para ti.",src:"audios/voz1.mp3",type:"audio"},
+  {title:"Una pregunta",text:"¿Cuál es el recuerdo de nuestra relación que más te hace sonreír? ❤️"},
+  {title:"Otra razón para amarte",text:"Gracias por acompañarme, escucharme y hacer que tantos momentos sean especiales."},
+  {title:"Un pedacito de nosotros",text:"Una foto para recordar cuánto hemos vivido.",src:"fotos/foto2.jpg",type:"image"},
+  {title:"Nuestro reto",text:"Hoy tienes un reto: dime tres cosas que quieras vivir conmigo el próximo año."},
+  {title:"Una sorpresa en video",text:"Un pequeño video preparado con mucho amor.",src:"videos/video1.mp4",type:"video"},
+  {title:"Mi carta para ti",text:"Quiero que sepas que cada momento a tu lado tiene un valor especial. Gracias por ser parte de mi vida."},
+  {title:"Cupón especial",text:"🎟️ Vale por una tarde de abrazos, películas y muchos besos."},
+  {title:"Nuestra melodía",text:"Esta canción tiene un pedacito de nuestra historia.",src:"audios/cancion2.mp3",type:"audio"},
+  {title:"Una pregunta para dos",text:"¿Qué lugar sueñas con conocer conmigo?"},
+  {title:"Una fotografía",text:"Otro recuerdo que quiero guardar para siempre.",src:"fotos/foto3.jpg",type:"image"},
+  {title:"Lo que admiro de ti",text:"Admiro tu forma de ser, tus sueños y esa manera tan tuya de hacer especial mi vida."},
+  {title:"Un reto romántico",text:"Mándame un mensaje diciéndome qué fue lo primero que te gustó de mí."},
+  {title:"Un mensaje de amor",text:"Si pudiera volver a elegir, me encantaría volver a encontrarte."},
+  {title:"Nuestro próximo plan",text:"🎟️ Vale por una cita sorpresa que prepararemos juntos."},
+  {title:"Un recuerdo en movimiento",text:"Un video de nuestros momentos especiales.",src:"videos/video2.mp4",type:"video"},
+  {title:"A un día de Navidad",text:"Gracias por compartir conmigo otro capítulo de nuestra historia. Quiero seguir creando recuerdos contigo."},
+  {title:"Feliz Navidad, mi amor ❤️",text:"Hoy quiero regalarte algo que no cabe en una caja: mi gratitud por tenerte en mi vida. Eres una persona muy especial para mí. Gracias por cada sonrisa, cada abrazo y cada momento compartido. Deseo que sigamos construyendo sueños, superando dificultades y celebrando muchos diciembres juntos. Te amo muchísimo. Feliz Navidad, mi amor. ❤️🎄"}
+];
+
+const timezone = "America/La_Paz";
+
+function todayInBolivia() {
+  return new Intl.DateTimeFormat("en-CA",{
+    timeZone:timezone,
+    year:"numeric",month:"2-digit",day:"2-digit"
+  }).format(new Date());
+}
+
+function renderCalendar() {
+  const today = todayInBolivia();
+  const year = Number(today.slice(0,4));
+  const month = Number(today.slice(5,7));
+  const date = Number(today.slice(8,10));
+
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  let available = 0;
+
+  surprises.forEach((item,index)=>{
+    const day = index+1;
+    const unlocked = year > 2026 ||
+      (year === 2026 && month === 12 && date >= day);
+    const pastYear = year > 2026;
+    const button = document.createElement("button");
+
+    button.className = "day";
+    button.disabled = !unlocked;
+    button.innerHTML = `
+      <span class="number">${unlocked ? "🎁" : "🔒"} ${day}</span>
+      <span class="small">${unlocked ? "Abrir sorpresa" : "Espera un poquito"}</span>
+    `;
+
+    if(unlocked) {
+      available++;
+      button.classList.add("opened");
+      button.addEventListener("click",()=>openModal(day));
+    }
+    calendar.appendChild(button);
+  });
+
+  document.getElementById("counter").textContent =
+    `${available} de 24 sorpresas disponibles ❤️`;
+  document.getElementById("bar").style.width =
+    `${available/24*100}%`;
+}
+
+function openModal(day) {
+  const item = surprises[day-1];
+  document.getElementById("modalTitle").textContent =
+    `Día ${day}: ${item.title}`;
+
+  const content = document.getElementById("modalContent");
+  content.innerHTML = "";
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = item.text;
+  content.appendChild(paragraph);
+
+  if(item.src) {
+    let media;
+    if(item.type==="image") media=document.createElement("img");
+    if(item.type==="audio") media=document.createElement("audio");
+    if(item.type==="video") {
+      media=document.createElement("video");
+      media.controls=true;
+      media.playsInline=true;
+    }
+    media.src=item.src;
+    if(item.type==="audio") media.controls=true;
+    media.onerror=()=>{media.style.display="none";};
+    content.appendChild(media);
+  }
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("modal").addEventListener("click",e=>{
+  if(e.target.id==="modal") closeModal();
+});
+
+renderCalendar();
+</script>
+</body>
+</html>
